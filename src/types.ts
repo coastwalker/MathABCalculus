@@ -1,4 +1,5 @@
 export type ModuleId =
+  | 'error-bank'
   | 'lesson-4-1'
   | 'lesson-4-2'
   | 'lesson-3-2'
@@ -82,9 +83,9 @@ export interface ProblemPart {
   modelResponse?: string;
   includeBig4SelfCheck?: boolean;
 
-  // Progressive 3-Tier Help
-  hint1: string;
-  hint2: string;
+  // Solution & legacy fields
+  hint1?: string;
+  hint2?: string;
   solution: string;
 }
 
@@ -111,7 +112,7 @@ export type VisualDiagramId =
 
 export interface Problem {
   id: string;
-  module: Exclude<ModuleId, 'mock-test'>;
+  module: Exclude<ModuleId, 'mock-test' | 'error-bank'>;
   section: string;
   badge: string;
   title: string;
@@ -127,8 +128,10 @@ export interface Problem {
 export interface PartProgress {
   status: 'unattempted' | 'correct' | 'incorrect';
   attempts: number;
-  usedHints: number; // 0, 1, 2, or 3 (full solution viewed before getting correct)
-  needsDrill: boolean; // true if ever answered wrong or used hint/solution before first clean pass, cleared when re-solved cleanly
+  usedHints: number;
+  needsDrill: boolean;
+  inErrorBank?: boolean;
+  frqSubmitted?: boolean;
   flagged: boolean;
   userInput?: string;
   selectedMcq?: number;

@@ -23,7 +23,7 @@ export const ALL_PROBLEMS: Problem[] = [
 
 export interface ModuleMeta {
   id: ModuleId;
-  group: 'core' | 'teacher-prep' | 'exam';
+  group: 'error-bank' | 'core' | 'teacher-prep' | 'exam';
   shortTitle: string;
   fullTitle: string;
   subtitle: string;
@@ -31,6 +31,14 @@ export interface ModuleMeta {
 }
 
 export const MODULES: ModuleMeta[] = [
+  {
+    id: 'error-bank',
+    group: 'error-bank',
+    shortTitle: 'Error Bank (Missed Review)',
+    fullTitle: 'Error Bank — Locked Wrong Submissions & Step-by-Step Review',
+    subtitle: 'Every problem where your initial submitted answer was incorrect is automatically collected here with your locked answer and official Step-by-Step Guide.',
+    pages: 'Cumulative Mistake Log • All Modules',
+  },
   {
     id: 'lesson-4-1',
     group: 'core',
@@ -76,7 +84,7 @@ export const MODULES: ModuleMeta[] = [
     group: 'teacher-prep',
     shortTitle: 'KC 3.2/4.2 & PPTX Extras',
     fullTitle: 'Formative Knowledge Checks (3.2 & 4.2) + Teacher PowerPoint Extras',
-    subtitle: 'Redo your exact Lesson 3.2 & 4.2 Knowledge Checks (fixing the Product Rule & cm/sec unit traps!) plus extra AP FRQs and examples from the 3.2, 4.1, 4.2, and 4.4/4.5 PowerPoint slides.',
+    subtitle: 'Redo your exact Lesson 3.2 & 4.2 Knowledge Checks plus extra AP FRQs and examples from the 3.2, 4.1, 4.2, and 4.4/4.5 PowerPoint slides.',
     pages: 'Eastlake Formative Checks + Slides',
   },
   {
@@ -84,7 +92,7 @@ export const MODULES: ModuleMeta[] = [
     group: 'teacher-prep',
     shortTitle: 'MCQ Packet: Ch. 4 & 3.2 (35 Qs)',
     fullTitle: 'Ch. 4 Review Packet — AP Multiple Choice & Implicit Differentiation (#1–#35)',
-    subtitle: 'All 35 CollegeBoard AP MCQs covering Motion, Implicit Differentiation, and Related Rates — with targeted alerts on #8/#25 (position concavity) and #20 (farthest right).',
+    subtitle: 'All 35 CollegeBoard AP MCQs covering Motion, Implicit Differentiation, and Related Rates.',
     pages: 'Review Unit 4 MCQ Packet • Pages 1–9',
   },
   {
@@ -92,7 +100,7 @@ export const MODULES: ModuleMeta[] = [
     group: 'teacher-prep',
     shortTitle: "Ms. Bultman's Ch. 4 Review",
     fullTitle: "Ms. Bultman's Comprehensive Unit 4 Review (MCQs + Non-Calc & Calc FRQs)",
-    subtitle: 'Complete Eastlake review packet: Leibniz Notation, Motion Justifications, 23 No-Calculator MCQs, 6 No-Calculator FRQs, and 5 Calculator FRQs (including Kite, Waffle Cone & Joseph the Spider).',
+    subtitle: 'Complete Eastlake review packet: Leibniz Notation, Motion Justifications, 23 No-Calculator MCQs, 6 No-Calculator FRQs, and 5 Calculator FRQs.',
     pages: "Ms. Bultman's Packet • Pages 1–6",
   },
   {
@@ -114,6 +122,9 @@ export const MODULES: ModuleMeta[] = [
 ];
 
 export function getProblemsForModule(moduleId: ModuleId): Problem[] {
+  if (moduleId === 'error-bank') {
+    return ALL_PROBLEMS;
+  }
   if (moduleId === 'mock-test') {
     return ALL_PROBLEMS.filter((p) => p.inMockTest);
   }

@@ -45,8 +45,8 @@ export const MockExamBanner: React.FC<MockExamBannerProps> = ({
             Full Unit 4 Timed Mock Test
           </h2>
           <p className="text-xs sm:text-sm text-indigo-100 mt-1 max-w-2xl">
-            Work on paper without hints first! Respect the <strong>Non-Calculator</strong> vs.{' '}
-            <strong>Calculator Allowed</strong> badges on each card to simulate real test conditions.
+            Work out every step on paper before submitting — answers lock after your initial submission! Respect the{' '}
+            <strong>Non-Calculator</strong> vs. <strong>Calculator Allowed</strong> badges on each card.
           </p>
         </div>
 
